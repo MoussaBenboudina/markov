@@ -11,7 +11,7 @@ export const StateVector: React.FC<Props> = ({ pi, setPi }) => {
   };
 
   return (
-    <div className="flex flex-col items-center p-6 bg-slate-50 rounded-xl shadow-sm border border-slate-100">
+    <div className="flex flex-col items-center p-6 bg-white rounded-xl shadow-sm border border-slate-100">
       <h3 className="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
         <span className="text-purple-600">2.</span> Vecteur d'état π(t)
       </h3>
@@ -25,7 +25,7 @@ export const StateVector: React.FC<Props> = ({ pi, setPi }) => {
             <div key={i} className="flex flex-col items-center gap-1">
               <input
                 type="number"
-                step="0.01"
+                step="1"
                 value={val}
                 onChange={(e) => updateValue(i, e.target.value)}
                 className="w-16 h-10 text-center font-medium border border-slate-200 rounded-md 

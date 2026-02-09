@@ -12,9 +12,7 @@ import {
 import ResultPage from "./pages/ResultPage";
 import StartPage from "./pages/StartPage";
 
-/* =======================
-    Home Component (Setup)
-======================= */
+
 const Home = () => {
   const navigate = useNavigate();
 
@@ -70,23 +68,41 @@ const Home = () => {
     }
   }, [matrix, pi, t, k, confirmed, n]);
 
-  const calculate = () => {
-    const power = k - t;
-    if (power <= 0) {
-      alert("K doit être supérieur à t");
-      return;
+const calculate = () => {
+  // 1. التحقق من أن مجموع كل سطر يساوي 1 تماماً
+  for (let i = 0; i < matrix.length; i++) {
+    const rowSum = matrix[i].reduce((sum, val) => sum + val, 0);
+    
+    // نستخدم Math.abs للتعامل مع أخطاء الحسابات العشرية البسيطة
+    if (Math.abs(rowSum - 1) > 0.001) {
+      alert(`Erreur : La somme de la ligne ${i + 1} est ${rowSum.toFixed(3)}. Elle doit être égale à 1.`);
+      return; // توقف هنا ولا تذهب لصفحة النتائج
     }
+  }
 
-    let current = [...pi];
-    for (let i = 0; i < power; i++) {
-      current = multiplyVectorMatrix(current, matrix);
-    }
+  // 2. التحقق من صحة k و t
+  const power = k - t;
+  if (power <= 0) {
+    alert("K doit être supérieur à t");
+    return;
+  }
 
-    localStorage.setItem("last_result", JSON.stringify(current));
-    navigate("/result", {
-      state: { result: current, k, transitionMatrix: matrix },
-    });
-  };
+  // 3. الحسابات
+  let current = [...pi];
+  for (let i = 0; i < power; i++) {
+    current = multiplyVectorMatrix(current, matrix);
+  }
+
+  // 4. الحفظ والانتقال
+  localStorage.setItem("last_result", JSON.stringify(current));
+  navigate("/result", {
+    state: { 
+      result: current, 
+      k, 
+      transitionMatrix: matrix 
+    },
+  });
+};
 
   return (
     <div className="min-h-screen bg-gray-100 px-4 py-6">
@@ -115,9 +131,7 @@ const Home = () => {
             <TransitionMatrix matrix={matrix} setMatrix={setMatrix} />
             <StateVector pi={pi} setPi={setPi} />
             <Controls
-              t={t}
               k={k}
-              setT={setT}
               setK={setK}
               onCalculate={calculate}
             />

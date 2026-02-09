@@ -1,5 +1,5 @@
 import { useLocation, Link } from "react-router-dom";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import mermaid from "mermaid";
 
 mermaid.initialize({
@@ -18,6 +18,7 @@ const ResultPage: React.FC = () => {
   const location = useLocation();
   const diagramRef = useRef<HTMLDivElement>(null);
 
+  // جلب البيانات من state أو localStorage
   const result =
     location.state?.result ||
     JSON.parse(localStorage.getItem("last_result") || "[]");
@@ -30,6 +31,41 @@ const ResultPage: React.FC = () => {
     location.state?.transitionMatrix ||
     JSON.parse(localStorage.getItem("last_matrix") || "[]");
 
+  // الحالة الخاصة بالقيم المتحركة
+  const [animatedResult, setAnimatedResult] = useState<number[]>([]);
+
+  // 1. تأثير حركة الأرقام والأعمدة
+  useEffect(() => {
+    if (result.length === 0) return;
+
+    // تهيئة المصفوفة بأصفار في البداية
+    setAnimatedResult(new Array(result.length).fill(0));
+
+    const duration = 1500; // مدة الحركة (1.5 ثانية)
+    const frameRate = 1000 / 60; // 60 إطار في الثانية
+    const totalFrames = duration / frameRate;
+    let frame = 0;
+
+    const timer = setInterval(() => {
+      frame++;
+      const progress = frame / totalFrames;
+      
+      // معادلة Ease-Out لتبدأ الحركة سريعة ثم تتباطأ
+      const easeOutCubic = 1 - Math.pow(1 - progress, 3);
+
+      if (frame <= totalFrames) {
+        const nextValues = result.map((p: number) => p * easeOutCubic);
+        setAnimatedResult(nextValues);
+      } else {
+        setAnimatedResult(result);
+        clearInterval(timer);
+      }
+    }, frameRate);
+
+    return () => clearInterval(timer);
+  }, [result]);
+
+  // 2. تأثير رسم مخطط Mermaid
   useEffect(() => {
     if (!diagramRef.current || matrix.length === 0) return;
 
@@ -88,27 +124,27 @@ const ResultPage: React.FC = () => {
         {/* Content */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
-          {/* Probabilities */}
+          {/* Probabilities Section with Animation */}
           <section className="bg-white rounded-2xl shadow border p-5">
             <h2 className="text-base md:text-lg font-bold text-slate-700 mb-5">
               Vecteur de Probabilité
             </h2>
 
             <div className="space-y-4">
-              {result.map((p: number, i: number) => (
+              {animatedResult.map((p: number, i: number) => (
                 <div key={i}>
                   <div className="flex justify-between text-sm md:text-base mb-1">
                     <span className="font-medium">
                       État S{i + 1}
                     </span>
-                    <span className="font-bold text-indigo-600">
+                    <span className="font-bold text-indigo-600 font-mono">
                       {(p * 100).toFixed(2)}%
                     </span>
                   </div>
 
-                  <div className="h-2 bg-slate-200 rounded-full overflow-hidden">
+                  <div className="h-3 bg-slate-100 rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-indigo-600 transition-all duration-700"
+                      className="h-full bg-indigo-600 shadow-[0_0_10px_rgba(79,70,229,0.4)] transition-none"
                       style={{ width: `${p * 100}%` }}
                     />
                   </div>
@@ -117,7 +153,7 @@ const ResultPage: React.FC = () => {
             </div>
           </section>
 
-          {/* Graph */}
+          {/* Graph Section */}
           <section className="bg-white rounded-2xl shadow border p-5">
             <h2 className="text-base md:text-lg font-bold text-slate-700 mb-4">
               Graphe de Transition
@@ -136,7 +172,7 @@ const ResultPage: React.FC = () => {
         <footer className="pt-4">
           <Link
             to="/setup"
-            className="block w-full md:w-auto text-center px-8 py-4 bg-indigo-600 text-white rounded-xl font-semibold shadow hover:bg-indigo-700 transition"
+            className="block w-full md:w-auto text-center px-8 py-4 bg-indigo-600 text-white rounded-xl font-semibold shadow-lg hover:bg-indigo-700 hover:-translate-y-1 transition-all duration-300"
           >
             Modifier les paramètres
           </Link>
