@@ -79,13 +79,13 @@ const Home = () => {
     <div className="min-h-screen bg-slate-50 px-2 sm:px-4 py-4 sm:py-8 font-sans overflow-x-hidden">
       <div className="max-w-4xl mx-auto space-y-4 sm:space-y-8">
 
-        {/* Header -Responsive */}
+        {/* Header - تم حذف border و border-slate-200 */}
         <motion.header 
           variants={fadeInUp}
           initial="initial"
           animate="animate"
           transition={{ duration: 0.5, ease: "easeOut" as const }}
-          className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between bg-white p-4 sm:p-5 rounded-3xl shadow-sm border border-slate-200"
+          className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between bg-white p-4 sm:p-5 rounded-3xl shadow-sm"
         >
           <button
             onClick={() => navigate("/")}
@@ -101,12 +101,12 @@ const Home = () => {
         {confirmed && matrix.length === n && (
           <div className="space-y-6">
             
-            {/* 1. مصفوفة الانتقال - تحسين العرض للهاتف */}
+            {/* 1. مصفوفة الانتقال - تم حذف border */}
             <motion.section 
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="bg-white p-4 sm:p-8 rounded-[2rem] shadow-sm border border-slate-200 overflow-hidden"
+              className="bg-white p-4 sm:p-8 rounded-[2rem] shadow-sm overflow-hidden"
             >
               <div className="flex items-center justify-between mb-6">
                 <h3 className="text-xs font-black text-slate-400 uppercase tracking-widest">Matrice P</h3>
@@ -120,12 +120,12 @@ const Home = () => {
               </div>
             </motion.section>
             
-            {/* 2. المتجه الابتدائي */}
+            {/* 2. المتجه الابتدائي - تم حذف border */}
             <motion.section 
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
-              className="bg-white p-4 sm:p-8 rounded-[2rem] shadow-sm border border-slate-200"
+              className="bg-white p-4 sm:p-8 rounded-[2rem] shadow-sm"
             >
               <h3 className="text-xs font-black text-slate-400 uppercase tracking-widest mb-6">Vecteur Initial π₀</h3>
               <div className="overflow-x-auto pb-2">
@@ -135,14 +135,14 @@ const Home = () => {
               </div>
             </motion.section>
             
-            {/* 3. أدوات التحكم */}
+            {/* 3. أدوات التحكم - تم حذف border و border-purple-100 */}
             <motion.section 
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6 }}
               className="pb-12"
             >
-              <div className="bg-white p-4 sm:p-8 rounded-[2rem] shadow-lg shadow-purple-50 border border-purple-100">
+              <div className="bg-white p-4 sm:p-8 rounded-[2rem] shadow-lg shadow-purple-50">
                 <Controls k={k} setK={setK} onCalculate={calculate} />
               </div>
             </motion.section>
@@ -154,7 +154,6 @@ const Home = () => {
   );
 };
 
-/* الموجه الرئيسي للراوتر */
 const App = () => {
   return (
     <Router>
