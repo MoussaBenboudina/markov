@@ -137,14 +137,14 @@ const ResultPage: React.FC = () => {
                     <span className="font-medium">
                       État S{i + 1}
                     </span>
-                    <span className="font-bold text-indigo-600 font-mono">
+                    <span className="font-bold  bg-purple-600font-mono">
                       {(p * 100).toFixed(2)}%
                     </span>
                   </div>
 
                   <div className="h-3 bg-slate-100 rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-indigo-600 shadow-[0_0_10px_rgba(79,70,229,0.4)] transition-none"
+                      className="h-full  bg-purple-600 shadow-[0_0_10px_rgba(79,70,229,0.4)] transition-none"
                       style={{ width: `${p * 100}%` }}
                     />
                   </div>
@@ -169,10 +169,17 @@ const ResultPage: React.FC = () => {
         </div>
 
         {/* Footer */}
-        <footer className="pt-4">
+       <footer className="pt-6 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <Link
+            to="/"
+            className="w-full sm:w-auto min-w-[200px] text-center px-8 py-4 bg-purple-600 text-white rounded-xl font-bold shadow-lg shadow-purple-200 hover:bg-purple-700 hover:-translate-y-1 transition-all duration-300"
+          >
+            Nouvelle simulation
+          </Link>
+          
           <Link
             to="/setup"
-            className="block w-full md:w-auto text-center px-8 py-4 bg-indigo-600 text-white rounded-xl font-semibold shadow-lg hover:bg-indigo-700 hover:-translate-y-1 transition-all duration-300"
+            className="w-full sm:w-auto min-w-[200px] text-center px-8 py-4 bg-white text-purple-600 border-2 border-purple-600 rounded-xl font-bold shadow-sm hover:bg-purple-50 hover:-translate-y-1 transition-all duration-300"
           >
             Modifier les paramètres
           </Link>
